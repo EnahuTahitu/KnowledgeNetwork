@@ -1,0 +1,14 @@
+{
+  "generated_at_utc": "2026-04-26T16:32:20.123181+00:00",
+  "mode": "full",
+  "papers_processed": 154,
+  "papers_needing_fallback": 71,
+  "papers_with_auto_extraction": 71,
+  "total_original_terms": 516,
+  "total_extracted_terms": 830,
+  "total_merged_terms": 556,
+  "total_removed_generic": 0,
+  "fallback_coverage_percent": 46.1,
+  "errors_count": 0,
+  "errors": []
+}

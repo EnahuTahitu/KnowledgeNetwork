@@ -1,0 +1,742 @@
+[
+  {
+    "staff_name": "prof.dr.ir. F (Frank) van Langevelde",
+    "role": "unknown",
+    "category": "Chairholder",
+    "wur_person_url": "https://www.wur.nl/en/persons/profdrir-f-frank-van-langevelde",
+    "research_profile_url": "https://research.wur.nl/en/persons/frank-van-langevelde",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "prof.dr. ES (Liesbeth) Bakker",
+    "role": "unknown",
+    "category": "Research and teaching",
+    "wur_person_url": "https://www.wur.nl/en/persons/profdr-es-liesbeth-bakker",
+    "research_profile_url": "https://research.wur.nl/en/persons/liesbeth-bakker",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "dr. WF (Fred) de Boer",
+    "role": "unknown",
+    "category": "Research and teaching",
+    "wur_person_url": "https://www.wur.nl/en/persons/dr-wf-fred-de-boer",
+    "research_profile_url": "https://research.wur.nl/en/persons/fred-de-boer",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "dr. F (Femke) Broekhuis",
+    "role": "unknown",
+    "category": "Research and teaching",
+    "wur_person_url": "https://www.wur.nl/en/persons/dr-f-femke-broekhuis",
+    "research_profile_url": "https://research.wur.nl/en/persons/femke-broekhuis",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "dr. HJ (Helen) Esser",
+    "role": "unknown",
+    "category": "Research and teaching",
+    "wur_person_url": "https://www.wur.nl/en/persons/dr-hj-helen-esser",
+    "research_profile_url": "https://research.wur.nl/en/persons/helen-esser",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "dr.ir. IMA (Ignas) Heitkonig",
+    "role": "unknown",
+    "category": "Research and teaching",
+    "wur_person_url": "https://www.wur.nl/en/persons/drir-ima-ignas-heitkonig",
+    "research_profile_url": "https://research.wur.nl/en/persons/ignas-heitkonig",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "dr.ir. AR (Anouschka) Hof",
+    "role": "unknown",
+    "category": "Research and teaching",
+    "wur_person_url": "https://www.wur.nl/en/persons/drir-ar-anouschka-hof",
+    "research_profile_url": "https://research.wur.nl/en/persons/anouschka-hof",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "dr. M (Milena) Holmgren Urba",
+    "role": "unknown",
+    "category": "Research and teaching",
+    "wur_person_url": "https://www.wur.nl/en/persons/dr-m-milena-holmgren-urba",
+    "research_profile_url": "https://research.wur.nl/en/persons/milena-holmgren-urba",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "dr. WF (Pim) van Hooft",
+    "role": "unknown",
+    "category": "Research and teaching",
+    "wur_person_url": "https://www.wur.nl/en/persons/dr-wf-pim-van-hooft",
+    "research_profile_url": "https://research.wur.nl/en/persons/pim-van-hooft",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "prof.dr.ir. PA (Patrick) Jansen Guest professor (patrick.jansen [at] wur.nl)",
+    "role": "unknown",
+    "category": "Research and teaching",
+    "wur_person_url": "https://www.wur.nl/en/persons/profdrir-pa-patrick-jansen",
+    "research_profile_url": null,
+    "status": "unresolved",
+    "resolution_method": "none",
+    "notes": "No matching Research@WUR profile found"
+  },
+  {
+    "staff_name": "dr. JF (Joost) de Jong",
+    "role": "unknown",
+    "category": "Research and teaching",
+    "wur_person_url": "https://www.wur.nl/en/persons/dr-jf-joost-de-jong",
+    "research_profile_url": "https://research.wur.nl/en/persons/joost-de-jong",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "dr. A (Arash) Ghoddousi",
+    "role": "unknown",
+    "category": "Research and teaching",
+    "wur_person_url": "https://www.wur.nl/en/persons/dr-arash-ghoddousi",
+    "research_profile_url": "https://research.wur.nl/en/persons/arash-ghoddousi",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "dr.ir. HJ (Henjo) de Knegt",
+    "role": "unknown",
+    "category": "Research and teaching",
+    "wur_person_url": "https://www.wur.nl/en/persons/drir-hj-henjo-de-knegt",
+    "research_profile_url": "https://research.wur.nl/en/persons/henjo-de-knegt",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "dr. KD (Kevin) Matson",
+    "role": "unknown",
+    "category": "Research and teaching",
+    "wur_person_url": "https://www.wur.nl/en/persons/dr-kd-kevin-matson",
+    "research_profile_url": "https://research.wur.nl/en/persons/kevin-matson",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "dr. J (Jente) Ottenburghs",
+    "role": "unknown",
+    "category": "Research and teaching",
+    "wur_person_url": "https://www.wur.nl/en/persons/dr-j-jente-ottenburghs",
+    "research_profile_url": "https://research.wur.nl/en/persons/jente-ottenburghs",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "dr. JP (Peter) van der Sleen",
+    "role": "unknown",
+    "category": "Research and teaching",
+    "wur_person_url": "https://www.wur.nl/en/persons/dr-jp-peter-van-der-sleen",
+    "research_profile_url": "https://research.wur.nl/en/persons/peter-van-der-sleen",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "Y (Yorick) Liefting, MSc",
+    "role": "unknown",
+    "category": "Research and teaching",
+    "wur_person_url": "https://www.wur.nl/en/persons/y-yorick-liefting-msc",
+    "research_profile_url": "https://research.wur.nl/en/persons/yorick-liefting",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "AF (Anouk) van der Schaaf, BSc Onderwijs-/Onderzoeksmedewerker",
+    "role": "unknown",
+    "category": "Research and teaching",
+    "wur_person_url": "https://www.wur.nl/en/persons/af-anouk-van-der-schaaf-bsc",
+    "research_profile_url": null,
+    "status": "unresolved",
+    "resolution_method": "none",
+    "notes": "No matching Research@WUR profile found"
+  },
+  {
+    "staff_name": "dr.ir. GM (Geert) Aarts",
+    "role": "unknown",
+    "category": "Research and teaching",
+    "wur_person_url": "https://www.wur.nl/en/persons/drir-gm-geert-aarts",
+    "research_profile_url": "https://research.wur.nl/en/persons/geert-aarts",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "JL (Janneke) Troost, MSc",
+    "role": "unknown",
+    "category": "Research and teaching",
+    "wur_person_url": "https://www.wur.nl/en/persons/jl-janneke-troost-msc",
+    "research_profile_url": "https://research.wur.nl/en/persons/janneke-troost",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "MJA (Martijn) Weterings",
+    "role": "unknown",
+    "category": "Research and teaching",
+    "wur_person_url": "https://www.wur.nl/en/persons/mja-martijn-weterings",
+    "research_profile_url": "https://research.wur.nl/en/persons/martijn-weterings",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "dr. DA (Dominic) Martin",
+    "role": "unknown",
+    "category": "Research and teaching",
+    "wur_person_url": "https://www.wur.nl/en/persons/dr-da-dominic-martin",
+    "research_profile_url": "https://research.wur.nl/en/persons/dominic-martin",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "B (Bart) van Rossum Onderwijs-/Onderzoeksmedewerker",
+    "role": "unknown",
+    "category": "Research and teaching",
+    "wur_person_url": "https://www.wur.nl/en/persons/b-bart-van-rossum",
+    "research_profile_url": null,
+    "status": "unresolved",
+    "resolution_method": "none",
+    "notes": "No matching Research@WUR profile found"
+  },
+  {
+    "staff_name": "E (Elham) Ebrahimi",
+    "role": "unknown",
+    "category": "Post-docs",
+    "wur_person_url": "https://www.wur.nl/en/persons/e-elham-ebrahimi",
+    "research_profile_url": "https://research.wur.nl/en/persons/elham-ebrahimi",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "ZN (Zeynep) Ülgezen",
+    "role": "unknown",
+    "category": "Post-docs",
+    "wur_person_url": "https://www.wur.nl/en/persons/zn-zeynep-ulgezen",
+    "research_profile_url": null,
+    "status": "unresolved",
+    "resolution_method": "none",
+    "notes": "No matching Research@WUR profile found"
+  },
+  {
+    "staff_name": "RB (Rebekka) Assink, MSc",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/rb-rebekka-assink-msc",
+    "research_profile_url": "https://research.wur.nl/en/persons/rebekka-assink",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "MAE (Mohamed) Ezeldein Abdalatef",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/mae-mohamed-ezeldein-abdalatef",
+    "research_profile_url": "https://research.wur.nl/en/persons/mohamed-ezeldein-abdalatef",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "S (Sylvana) Harmsen, MSc",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/s-sylvana-harmsen-msc",
+    "research_profile_url": "https://research.wur.nl/en/persons/sylvana-harmsen",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "ML (Moses Lekishon) Kenana",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/ml-moses-lekishon-kenana",
+    "research_profile_url": "https://research.wur.nl/en/persons/moses-lekishon-kenana",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "AJ (Arnold) Lugo Carvajal, MSc PhD Student",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/aj-arnold-lugo-carvajal-msc",
+    "research_profile_url": null,
+    "status": "unresolved",
+    "resolution_method": "none",
+    "notes": "No matching Research@WUR profile found"
+  },
+  {
+    "staff_name": "HIII (Haitham) Mossad, MSc",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/hiii-haitham-mossad-msc",
+    "research_profile_url": "https://research.wur.nl/en/persons/haitham-mossad",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "W (Weixuan) Peng",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/w-weixuan-peng",
+    "research_profile_url": null,
+    "status": "unresolved",
+    "resolution_method": "none",
+    "notes": "No matching Research@WUR profile found"
+  },
+  {
+    "staff_name": "A (Ashok) Subedi",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/ashok-subedi",
+    "research_profile_url": "https://research.wur.nl/en/persons/ashok-subedi",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "LJ (Lana) de Vries, MSc",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/lj-lana-de-vries-msc",
+    "research_profile_url": "https://research.wur.nl/en/persons/lana-de-vries",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "F (Fadia) Al-Abbar",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/f-fadia-al-abbar",
+    "research_profile_url": "https://research.wur.nl/en/persons/fadia-al-abbar",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "AL (Ana Lía) Ciganda Garrido, MSc",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/al-ana-lia-ciganda-garrido-msc",
+    "research_profile_url": null,
+    "status": "unresolved",
+    "resolution_method": "none",
+    "notes": "No matching Research@WUR profile found"
+  },
+  {
+    "staff_name": "SE (Sandra) van Hamel",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/se-sandra-van-hamel",
+    "research_profile_url": "https://research.wur.nl/en/persons/sandra-van-hamel",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "EN (Erin) Henry, MSc",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/en-erin-henry-msc",
+    "research_profile_url": "https://research.wur.nl/en/persons/erin-henry",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "KAN (Khaled) Mohamed, MA",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/kan-khaled-mohamed-ma",
+    "research_profile_url": null,
+    "status": "unresolved",
+    "resolution_method": "none",
+    "notes": "No matching Research@WUR profile found"
+  },
+  {
+    "staff_name": "MI (Marianne) Rijtma, MSc",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/mi-marianne-rijtma-msc",
+    "research_profile_url": "https://research.wur.nl/en/persons/marianne-rijtma",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "JA (Judith) Slagt",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/ja-judith-slagt",
+    "research_profile_url": "https://research.wur.nl/en/persons/judith-slagt",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "NS (Sterrin) Smalbrugge",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/ns-sterrin-smalbrugge",
+    "research_profile_url": "https://research.wur.nl/en/persons/sterrin-smalbrugge",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "F (Francisca) Araújo E Sá Virtuoso, MSc",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/f-francisca-araujo-e-sa-virtuoso-msc",
+    "research_profile_url": null,
+    "status": "unresolved",
+    "resolution_method": "none",
+    "notes": "No matching Research@WUR profile found"
+  },
+  {
+    "staff_name": "IT (Tjomme) van Mastrigt, MSc",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/it-tjomme-van-mastrigt-msc",
+    "research_profile_url": "https://research.wur.nl/en/persons/tjomme-van-mastrigt",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "S (Shuiqing) He",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/s-shuiqing-he",
+    "research_profile_url": "https://research.wur.nl/en/persons/shuiqing-he",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "BC (Bernard) Rono, MSc",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/bc-bernard-rono-msc",
+    "research_profile_url": "https://research.wur.nl/en/persons/bernard-rono",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "C (Chloé) Tavernier, MSc",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/c-chloe-tavernier-msc",
+    "research_profile_url": null,
+    "status": "unresolved",
+    "resolution_method": "none",
+    "notes": "No matching Research@WUR profile found"
+  },
+  {
+    "staff_name": "C (Carolina) Balian",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/c-carolina-balian",
+    "research_profile_url": "https://research.wur.nl/en/persons/carolina-balian",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "GE (Guillermo) Sena Barrera, MSc",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/ge-guillermo-sena-barrera-msc",
+    "research_profile_url": "https://research.wur.nl/en/persons/guillermo-sena-barrera",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "S (Solange) Batista Nunes, MSc",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/s-solange-batista-nunes-msc",
+    "research_profile_url": "https://research.wur.nl/en/persons/solange-batista-nunes",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "LCG (Lydia) Cornu, MSc",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/lcg-lydia-cornu-msc",
+    "research_profile_url": "https://research.wur.nl/en/persons/lydia-cornu",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "L (Laura) Jaramillo Ortiz",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/l-laura-jaramillo-ortiz",
+    "research_profile_url": "https://research.wur.nl/en/persons/laura-jaramillo-ortiz",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "E (Elke) Molenaar, MSc",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/e-elke-molenaar-msc",
+    "research_profile_url": "https://research.wur.nl/en/persons/elke-molenaar",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "SN (Samuel) Akpan, MSc PhD Candidate",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/sn-samuel-akpan-msc",
+    "research_profile_url": null,
+    "status": "unresolved",
+    "resolution_method": "none",
+    "notes": "No matching Research@WUR profile found"
+  },
+  {
+    "staff_name": "DL (Dayo) Jansen, MSc",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/dl-dayo-jansen-msc",
+    "research_profile_url": "https://research.wur.nl/en/persons/dayo-jansen",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "AMHJ (Anne) Kessels, MSc",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/amhj-anne-kessels-msc",
+    "research_profile_url": "https://research.wur.nl/en/persons/anne-kessels",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "E (Evy) Gobbens, MSc",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/e-evy-gobbens-msc",
+    "research_profile_url": "https://research.wur.nl/en/persons/evy-gobbens",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "HFM (Hugo) Langezaal",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/hfm-hugo-langezaal",
+    "research_profile_url": "https://research.wur.nl/en/persons/hugo-langezaal",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "DMR (Devavrat) Pawar",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/dmr-devavrat-pawar",
+    "research_profile_url": "https://research.wur.nl/en/persons/devavrat-pawar",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "EK (Ellie) Kirke PhD Candidate /",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/ek-ellie-kirke",
+    "research_profile_url": null,
+    "status": "unresolved",
+    "resolution_method": "none",
+    "notes": "No matching Research@WUR profile found"
+  },
+  {
+    "staff_name": "MM (Miila) Kauppinen",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/mm-miila-kauppinen",
+    "research_profile_url": "https://research.wur.nl/en/persons/miila-kauppinen",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "Z (Zhichang) Cheng",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/z-zhichang-cheng",
+    "research_profile_url": "https://research.wur.nl/en/persons/zhichang-cheng",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "JT (Jana) Schultz",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/jt-jana-schultz",
+    "research_profile_url": "https://research.wur.nl/en/persons/jana-schultz",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "MH (Merel) Hilderink, MSc",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/mh-merel-hilderink-msc",
+    "research_profile_url": "https://research.wur.nl/en/persons/merel-hilderink",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "L (Laura) Verbeek, MSc",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/l-laura-verbeek-msc",
+    "research_profile_url": "https://research.wur.nl/en/persons/laura-verbeek",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "E (Enahu) Tahitu",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/e-enahu-tahitu",
+    "research_profile_url": "https://research.wur.nl/en/persons/enahu-tahitu",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "N (Natanja) Schuttenhelm, MSc",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/n-natanja-schuttenhelm-msc",
+    "research_profile_url": "https://research.wur.nl/en/persons/natanja-schuttenhelm",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "KSM (Keara) Windels, MSc",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/ksm-keara-windels-msc",
+    "research_profile_url": "https://research.wur.nl/en/persons/keara-windels",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "AE (Anne) Wolma, MSc",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/ae-anne-wolma-msc",
+    "research_profile_url": "https://research.wur.nl/en/persons/anne-wolma",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "S (Sheryl) Starke, MSc",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/s-sheryl-starke-msc",
+    "research_profile_url": "https://research.wur.nl/en/persons/sheryl-starke",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "JL (Laiyon) Lenguya",
+    "role": "unknown",
+    "category": "PhD students",
+    "wur_person_url": "https://www.wur.nl/en/persons/jl-laiyon-lenguya",
+    "research_profile_url": "https://research.wur.nl/en/persons/laiyon-lenguya",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "G (Gerda) Martin-Westphal",
+    "role": "unknown",
+    "category": "Secretariat",
+    "wur_person_url": "https://www.wur.nl/en/persons/g-gerda-martin-westphal",
+    "research_profile_url": "https://research.wur.nl/en/persons/gerda-martin-westphal",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "N (Natalja) van der Linden",
+    "role": "unknown",
+    "category": "Secretariat",
+    "wur_person_url": "https://www.wur.nl/en/persons/n-natalja-van-der-linden",
+    "research_profile_url": "https://research.wur.nl/en/persons/natalja-van-der-linden",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  },
+  {
+    "staff_name": "MM (Marina) Mokbel",
+    "role": "unknown",
+    "category": "Secretariat",
+    "wur_person_url": "https://www.wur.nl/en/persons/mm-marina-mokbel",
+    "research_profile_url": "https://research.wur.nl/en/persons/marina-mokbel",
+    "status": "resolved",
+    "resolution_method": "slugified_url",
+    "notes": ""
+  }
+]

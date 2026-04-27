@@ -1,0 +1,12 @@
+{
+  "generated_at_utc": "2026-04-26T16:32:43.306270+00:00",
+  "input_graphml": "output\\research_graph.graphml",
+  "output_report": "D:\\AI_Science_Retreat\\wec_kg\\output\\report.md",
+  "node_count": 459,
+  "edge_count": 1794,
+  "central_topics_count": 10,
+  "pillar_count": 5,
+  "leaf_topics_count": 0,
+  "isolated_topics_count": 0,
+  "knowledge_gaps_count": 3
+}
