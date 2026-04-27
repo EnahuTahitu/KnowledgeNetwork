@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # WEC Research Publication Knowledge Graph
 
 Notebook-first pipeline for building a keyword co-occurrence knowledge graph from WEC publication metadata.
@@ -210,3 +211,7 @@ This pipeline is intentionally metadata-only and includes:
 - Explicit CLI opt-in for crawl runs with `--allow-crawl`
 
 Before full runs, validate organizational permission for data collection and use.
+=======
+# KnowledgeNetwork
+Repository to create a 3D network analysis visualization of the staff at the Wildlife and Ecology Group at Wageningen University &amp; Research
+>>>>>>> c513b6cdd485270a388a5dc7634bc1216fd7c9eb
