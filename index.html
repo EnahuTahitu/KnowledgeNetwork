@@ -374,6 +374,26 @@ button:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(19, 44, 
     height: 5px;
     background: rgba(167, 184, 213, 0.65);
   }
+    /* Accordion styles for sidebar sections */
+    .accordion-header {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      background: transparent;
+      border: 0;
+      color: #dce8ff;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: auto;
+    }
+    .accordion-content {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 260ms ease;
+    }
 .timeline .year-display { min-width: 50px; text-align: right; font-variant-numeric: tabular-nums; }
 </style>
 </head>
@@ -511,6 +531,12 @@ button:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(19, 44, 
             <div class="chart-wrap">
                 <canvas id="trendChart"></canvas>
             </div>
+        </div>
+        <div class="chart-card">
+          <h2>Authors in this Cluster</h2>
+          <div class="small" id="authorsInClusterContainer" style="max-height:160px; overflow:auto;">
+            <ul id="authorsInCluster" class="legend-list"></ul>
+          </div>
         </div>
     </div>
 </aside>
@@ -36819,8 +36845,11 @@ const TUNING = {
   CAMERA_MAX_DISTANCE: 26000,
   CAMERA_FIT_DISTANCE_CAP: 24000,
   PULSE_CONTRACT_MS: 500,
-  PULSE_RELEASE_MS: 2200,
+  PULSE_RELEASE_MS: 5000,
   PULSE_ATTRACTION: 2200,
+  LAYOUT_BASE_LINK: 140,
+  INTRA_CLUSTER_ATTRACTION_FACTOR: 0.5,
+  INTER_CLUSTER_REPULSION_FACTOR: 1.2,
   CLUSTER_CAP_RADIUS: 4200,
   CLUSTER_CAP_STRENGTH: 2.4,
   GLOBAL_CAP_RADIUS: 6500,
@@ -36920,6 +36949,7 @@ const camera = {
     cameraPadding: TUNING.CAMERA_AUTO_FIT_PADDING,
     manualDepthScale: 1,
     manualForceScale: 1,
+    linkStrength: TUNING.LAYOUT_BASE_LINK,
     globalCenter: { x: 0, y: 0, z: 0 },
   };
 
@@ -37084,6 +37114,8 @@ function isEdgeVisibleByTime(edge) {
     layoutState.homingStrength = TUNING.LAYOUT_BASE_HOMING * clamp(0.78 + 0.026 * layoutState.densityScale + lateYearRamp * 0.08, 0.92, 1.62) * manualForceScale;
     layoutState.zMultiplier = TUNING.LAYOUT_Z_MULTIPLIER * (1 + lateYearRamp * 0.18) * manualDepthScale;
     layoutState.cameraPadding = TUNING.CAMERA_AUTO_FIT_PADDING * (1 + lateYearRamp * 0.06) * clamp(0.92 + (manualDepthScale - 1) * 0.22, 0.82, 1.35);
+    // link strength controls attraction along graph edges (baseline)
+    layoutState.linkStrength = (TUNING.LAYOUT_BASE_LINK || 120) * manualForceScale * (1 + 0.02 * layoutState.densityScale);
 
     state.needsRender = true;
   }
@@ -37148,9 +37180,16 @@ function isEdgeVisibleByTime(edge) {
       state.pulse = null;
       return;
     }
+    // Capture baseline values so decay returns to the current layoutState settings
+    const baselineLink = Number(layoutState.linkStrength) || (TUNING.LAYOUT_BASE_LINK || 120);
+    const baselineHoming = Number(layoutState.homingStrength) || TUNING.LAYOUT_BASE_HOMING;
     state.pulse = {
       centerId: node.id,
       elapsedMs: 0,
+      baselineLink,
+      baselineHoming,
+      peakLink: Number(TUNING.PULSE_ATTRACTION) || 2200,
+      peakHoming: (Number(TUNING.PULSE_ATTRACTION) || 2200) * 0.6
     };
   }
 
@@ -37276,6 +37315,74 @@ function initSidebar() {
     }
 
     setActiveSidebar(state.activeSidebar);
+    initAccordions();
+}
+
+function initAccordions() {
+  // Convert existing legend (Clusters) into an accordion section
+  const legend = document.querySelector('.legend');
+  if (legend) {
+    const header = document.createElement('button');
+    header.className = 'accordion-header';
+    header.type = 'button';
+    header.setAttribute('aria-expanded', 'true');
+    header.textContent = 'Clusters';
+    const content = document.createElement('div');
+    content.className = 'accordion-content';
+    // move children into content
+    while (legend.firstChild) content.appendChild(legend.firstChild);
+    // remove duplicate heading inside
+    const innerH2 = content.querySelector('h2'); if (innerH2) innerH2.remove();
+    legend.appendChild(header);
+    legend.appendChild(content);
+    legend.classList.add('accordion-section','accordion-open');
+    // initial open state
+    content.style.maxHeight = content.scrollHeight + 'px';
+    header.addEventListener('click', () => {
+      const open = legend.classList.toggle('accordion-open');
+      header.setAttribute('aria-expanded', String(open));
+      if (open) {
+        content.style.maxHeight = content.scrollHeight + 'px';
+      } else {
+        content.style.maxHeight = '0px';
+      }
+    });
+  }
+
+  // Convert people filter panel into accordion
+  const people = document.getElementById('peopleFilterPanel');
+  if (people) {
+    const header = document.createElement('button');
+    header.className = 'accordion-header';
+    header.type = 'button';
+    header.setAttribute('aria-expanded', 'false');
+    header.textContent = 'People';
+    const content = document.createElement('div');
+    content.className = 'accordion-content';
+    while (people.firstChild) content.appendChild(people.firstChild);
+    const innerH2 = content.querySelector('h2'); if (innerH2) innerH2.remove();
+    people.appendChild(header);
+    people.appendChild(content);
+    // start closed if originally hidden
+    if (people.style.display === 'none') {
+      people.classList.add('accordion-section');
+      content.style.maxHeight = '0px';
+      header.setAttribute('aria-expanded', 'false');
+    } else {
+      people.classList.add('accordion-section','accordion-open');
+      content.style.maxHeight = content.scrollHeight + 'px';
+      header.setAttribute('aria-expanded', 'true');
+    }
+    header.addEventListener('click', () => {
+      const open = people.classList.toggle('accordion-open');
+      header.setAttribute('aria-expanded', String(open));
+      if (open) {
+        content.style.maxHeight = content.scrollHeight + 'px';
+      } else {
+        content.style.maxHeight = '0px';
+      }
+    });
+  }
 }
 
 function renderAnalysisTab() {
@@ -37402,32 +37509,30 @@ function buildAffinityDataset(selectedNode) {
     return { labels: [], values: [] };
   }
 
+  // Build full cluster list (each axis represents one unique cluster)
+  const clusterSet = new Set(NODES.map((n) => String(n.cluster)));
+  const clusterIds = Array.from(clusterSet).sort((a, b) => Number(a) - Number(b));
+
+  // Count connections from selected node to each cluster
   const edges = Array.isArray(selectedNode.edges) ? selectedNode.edges : [];
   const totalEdges = edges.length;
-  if (!totalEdges) {
-    return { labels: [], values: [] };
-  }
-
   const counts = new Map();
+  for (const clusterId of clusterIds) counts.set(clusterId, 0);
+
   for (const edge of edges) {
     const source = typeof edge.source === 'string' ? edge.source : edge.source?.id;
     const target = typeof edge.target === 'string' ? edge.target : edge.target?.id;
     const otherId = source === selectedNode.id ? target : source;
-    if (!otherId) {
-      continue;
-    }
+    if (!otherId) continue;
     const otherNode = NODE_BY_ID.get(otherId);
-    if (!otherNode) {
-      continue;
-    }
+    if (!otherNode) continue;
     const cluster = String(otherNode.cluster);
     counts.set(cluster, (counts.get(cluster) || 0) + 1);
   }
 
-  const clusters = Array.from(counts.keys()).sort((a, b) => Number(a) - Number(b));
   return {
-    labels: clusters.map((clusterId) => `Cluster ${clusterId}`),
-    values: clusters.map((clusterId) => (counts.get(clusterId) || 0) / totalEdges),
+    labels: clusterIds.map((clusterId) => `Cluster ${clusterId}`),
+    values: clusterIds.map((clusterId) => (totalEdges ? (counts.get(clusterId) || 0) / totalEdges : 0)),
   };
 }
 
@@ -37605,6 +37710,7 @@ function initChartsIfNeeded() {
               r: {
                 beginAtZero: true,
                 min: 0,
+                suggestedMax: 1.0,
                 max: 1,
                 ticks: {
                   display: true,
@@ -37660,6 +37766,41 @@ function updateCharts() {
   }
 
   updateStatsSummary(statsContext);
+
+  // Update authors list for selected cluster
+  updateAuthorsInCluster(statsContext.selectedNode);
+}
+
+function updateAuthorsInCluster(selectedNode) {
+  const container = document.getElementById('authorsInCluster');
+  if (!container) return;
+  container.innerHTML = '';
+  if (!selectedNode) {
+    container.innerHTML = '<li class="small">Select a node to list authors in its cluster.</li>';
+    return;
+  }
+  const clusterId = selectedNode.cluster;
+  const matches = NODES.filter(n => String(n.cluster) === String(clusterId));
+  if (!matches.length) {
+    container.innerHTML = '<li class="small">No authors found in this cluster.</li>';
+    return;
+  }
+  // Create simple list entries: label (people count)
+  for (const node of matches) {
+    const li = document.createElement('li');
+    li.className = 'legend-item';
+    const name = document.createElement('span');
+    name.textContent = node.label || '(untitled)';
+    li.appendChild(name);
+    // If node lists people, append count
+    if (Array.isArray(node.people) && node.people.length) {
+      const small = document.createElement('small');
+      small.style.marginLeft = '8px';
+      small.textContent = `${node.people.length} author${node.people.length>1?'s':''}`;
+      li.appendChild(small);
+    }
+    container.appendChild(li);
+  }
 }
 
 function hashToUnit(value, seed = 0) {
@@ -37855,6 +37996,49 @@ function prepareNodeVisuals() {
         forces[i] = { x: 0, y: 0, z: 0 };
       }
 
+      // Pulse-driven modifiers: compute local pulse-adjusted strengths but avoid
+      // mutating layoutState directly. We compute current homing and link strengths
+      // based on state.pulse (if present) and apply them below.
+      let pulseHomingAdd = 0;
+      let pulseLinkOverride = null;
+      if (state.pulse && state.pulse.centerId) {
+        const pulseNode = NODE_BY_ID.get(state.pulse.centerId);
+        if (pulseNode && layoutState.activeNodeIds.has(pulseNode.id)) {
+          const elapsed = Number(state.pulse.elapsedMs) || 0;
+          const contractMs = Number(TUNING.PULSE_CONTRACT_MS) || 500;
+          const releaseMs = Number(TUNING.PULSE_RELEASE_MS) || 5000;
+          const totalMs = contractMs + releaseMs;
+
+          if (elapsed < contractMs) {
+            // Phase 1: instant contraction — peak values
+            pulseLinkOverride = Number(state.pulse.peakLink) || Number(TUNING.PULSE_ATTRACTION) || 2200;
+            pulseHomingAdd = Number(state.pulse.peakHoming) || (Number(TUNING.PULSE_ATTRACTION) || 2200) * 0.6;
+          } else if (elapsed < totalMs) {
+            // Phase 2: linear decay back to baseline
+            const t = clamp((elapsed - contractMs) / Math.max(1, releaseMs), 0, 1);
+            const invT = 1 - t;
+            const peakLink = Number(state.pulse.peakLink) || Number(TUNING.PULSE_ATTRACTION) || 2200;
+            const baselineLink = Number(state.pulse.baselineLink) || Number(layoutState.linkStrength) || (TUNING.LAYOUT_BASE_LINK || 120);
+            pulseLinkOverride = peakLink * invT + baselineLink * t;
+
+            const peakHoming = Number(state.pulse.peakHoming) || (Number(TUNING.PULSE_ATTRACTION) || 2200) * 0.6;
+            const baselineHoming = Number(state.pulse.baselineHoming) || Number(layoutState.homingStrength) || TUNING.LAYOUT_BASE_HOMING;
+            pulseHomingAdd = peakHoming * invT + baselineHoming * t - baselineHoming;
+          } else {
+            // finished
+            state.pulse = null;
+          }
+
+          if (state.pulse) {
+            state.pulse.elapsedMs = (Number(state.pulse.elapsedMs) || 0) + dt * 1000;
+          }
+        } else {
+          state.pulse = null;
+        }
+      }
+
+      // Homing to cluster centers — include pulse homing additive term
+      const homingStrengthLocal = (Number(layoutState.homingStrength) || 0) + (pulseHomingAdd || 0);
       for (let i = 0; i < activeNodes.length; i++) {
         const node = activeNodes[i];
         const anchor = layoutState.clusterCenters.get(String(node.cluster));
@@ -37865,60 +38049,9 @@ function prepareNodeVisuals() {
         const dx = anchor.x - node.x;
         const dy = anchor.y - node.y;
         const dz = anchor.z - node.z;
-        forces[i].x += dx * layoutState.homingStrength;
-        forces[i].y += dy * layoutState.homingStrength;
-        forces[i].z += dz * layoutState.homingStrength * layoutState.zMultiplier;
-      }
-
-      if (state.pulse && state.pulse.centerId) {
-        const pulseNode = NODE_BY_ID.get(state.pulse.centerId);
-        if (pulseNode && layoutState.activeNodeIds.has(pulseNode.id)) {
-          const elapsed = Number(state.pulse.elapsedMs) || 0;
-          const contractMs = TUNING.PULSE_CONTRACT_MS;
-          const releaseMs = TUNING.PULSE_RELEASE_MS;
-          const totalMs = contractMs + releaseMs;
-
-          let pulseMagnitude = 0;
-          if (elapsed < contractMs) {
-            const t = clamp(elapsed / Math.max(1, contractMs), 0, 1);
-            pulseMagnitude = TUNING.PULSE_ATTRACTION * (1 - t * t);
-          } else if (elapsed < totalMs) {
-            const t = clamp((elapsed - contractMs) / Math.max(1, releaseMs), 0, 1);
-            pulseMagnitude = -TUNING.PULSE_ATTRACTION * 0.42 * (1 - t);
-          } else {
-            state.pulse = null;
-          }
-
-          if (pulseMagnitude !== 0) {
-            for (let i = 0; i < activeNodes.length; i++) {
-              const node = activeNodes[i];
-              if (node.id === pulseNode.id) {
-                continue;
-              }
-              const dx = pulseNode.x - node.x;
-              const dy = pulseNode.y - node.y;
-              const dz = (pulseNode.z - node.z) * layoutState.zMultiplier;
-              const distSq = dx * dx + dy * dy + dz * dz + 36;
-              const dist = Math.sqrt(distSq);
-              if (dist < 1e-5) {
-                continue;
-              }
-              const nx = dx / dist;
-              const ny = dy / dist;
-              const nz = dz / dist;
-              const influence = pulseMagnitude / distSq;
-              forces[i].x += nx * influence;
-              forces[i].y += ny * influence;
-              forces[i].z += nz * influence;
-            }
-          }
-
-          if (state.pulse) {
-            state.pulse.elapsedMs = elapsed + dt * 1000;
-          }
-        } else {
-          state.pulse = null;
-        }
+        forces[i].x += dx * homingStrengthLocal;
+        forces[i].y += dy * homingStrengthLocal;
+        forces[i].z += dz * homingStrengthLocal * layoutState.zMultiplier;
       }
 
       for (let i = 0; i < activeNodes.length; i++) {
@@ -37939,7 +38072,11 @@ function prepareNodeVisuals() {
           const ny = dy / dist;
           const nz = dz / dist;
 
-          const repel = layoutState.chargeStrength / distSq;
+          let repel = layoutState.chargeStrength / distSq;
+          // Amplify repulsion between different clusters to improve separation
+          if (a.cluster !== b.cluster) {
+            repel *= (Number(TUNING.INTER_CLUSTER_REPULSION_FACTOR) || 1.2);
+          }
           forces[i].x -= nx * repel;
           forces[i].y -= ny * repel;
           forces[i].z -= nz * repel;
@@ -37957,6 +38094,47 @@ function prepareNodeVisuals() {
             forces[j].x += nx * push;
             forces[j].y += ny * push;
             forces[j].z += nz * push;
+          }
+        }
+      }
+
+      // Neighbor (edge) attraction: pull connected nodes together using linkStrength.
+      // Use pulseLinkOverride when present, otherwise use baseline layoutState.linkStrength.
+      const idToIndex = new Map();
+      for (let idx = 0; idx < activeNodes.length; idx++) {
+        idToIndex.set(activeNodes[idx].id, idx);
+      }
+      const currentLinkStrength = pulseLinkOverride != null ? pulseLinkOverride : (Number(layoutState.linkStrength) || (TUNING.LAYOUT_BASE_LINK || 120));
+      if (currentLinkStrength > 0) {
+        for (let i = 0; i < activeNodes.length; i++) {
+          const aNode = activeNodes[i];
+          const neighborSet = NEIGHBORS_BY_ID.get(aNode.id);
+          if (!neighborSet) continue;
+          for (const nid of neighborSet) {
+            const j = idToIndex.get(nid);
+            if (j == null || j <= i) continue; // avoid double application
+            const bNode = activeNodes[j];
+            let dx2 = bNode.x - aNode.x;
+            let dy2 = bNode.y - aNode.y;
+            let dz2 = (bNode.z - aNode.z) * layoutState.zMultiplier;
+            const distSq2 = dx2 * dx2 + dy2 * dy2 + dz2 * dz2 + 4;
+            const dist2 = Math.sqrt(distSq2);
+            if (dist2 < 1e-5) continue;
+            const nx2 = dx2 / dist2;
+            const ny2 = dy2 / dist2;
+            const nz2 = dz2 / dist2;
+            // Attraction magnitude scales inversely with distance squared
+            let attract = currentLinkStrength / distSq2;
+            // Reduce internal (intra-cluster) attraction to spread cluster members
+            if (aNode.cluster === bNode.cluster) {
+              attract *= (Number(TUNING.INTRA_CLUSTER_ATTRACTION_FACTOR) || 0.5);
+            }
+            forces[i].x += nx2 * attract;
+            forces[i].y += ny2 * attract;
+            forces[i].z += nz2 * attract;
+            forces[j].x -= nx2 * attract;
+            forces[j].y -= ny2 * attract;
+            forces[j].z -= nz2 * attract;
           }
         }
       }
@@ -38038,7 +38216,11 @@ function prepareNodeVisuals() {
 
 function getFocusSet() {
     if (!state.selectedId) {
-        return null;
+    // If a manual focus set is active (from search/cluster/person highlight), use it
+    if (state.manualFocusSet && state.manualFocusSet.size) {
+      return state.manualFocusSet;
+    }
+    return null;
     }
     const focus = new Set([state.selectedId]);
     const neighbors = NEIGHBORS_BY_ID.get(state.selectedId);
@@ -38048,6 +38230,37 @@ function getFocusSet() {
         }
     }
     return focus;
+}
+
+/**
+ * Highlight nodes and their neighbors. Accepts an array of node ids or node objects.
+ * When called with an empty/falsey array, clears manual highlighting.
+ */
+function highlightNodes(targetArray) {
+  if (!targetArray || !targetArray.length) {
+    state.manualFocusSet = null;
+    state.needsRender = true;
+    return;
+  }
+  const focus = new Set();
+  for (const item of targetArray) {
+    let id = null;
+    if (typeof item === 'string' || typeof item === 'number') {
+      id = String(item);
+    } else if (item && item.id) {
+      id = String(item.id);
+    }
+    if (!id) continue;
+    if (NODE_BY_ID.has(id)) {
+      focus.add(id);
+      const neighbors = NEIGHBORS_BY_ID.get(id);
+      if (neighbors) {
+        for (const nid of neighbors) focus.add(String(nid));
+      }
+    }
+  }
+  state.manualFocusSet = focus;
+  state.needsRender = true;
 }
 
 function focusCameraOnNode(node, instant = false) {
@@ -38572,7 +38785,7 @@ function drawEdge(edgeItem) {
     const inFocus = !focusSet || (focusSet.has(source.node.id) && focusSet.has(target.node.id));
     const touchesSelected = selectedId && (source.node.id === selectedId || target.node.id === selectedId);
     const depthAlpha = clamp(TUNING.EDGE_ALPHA_FLOOR + 0.24 * (1 / (1 + edgeItem.depth / 1200)), TUNING.EDGE_ALPHA_FLOOR, 0.30);
-    const alpha = inFocus ? (touchesSelected ? depthAlpha * 1.28 : depthAlpha) : 0.016;
+    const alpha = inFocus ? (touchesSelected ? depthAlpha * 1.28 : depthAlpha) : 0.10;
 
     const gradient = ctx.createLinearGradient(source.screenX, source.screenY, target.screenX, target.screenY);
     gradient.addColorStop(0, source.node.color || '#6ea8ff');
@@ -38598,7 +38811,7 @@ function drawNode(nodeItem) {
     const halo = radius * (isHovered || isSelected ? 2.8 : 1.9);
     const x = nodeItem.screenX;
     const y = nodeItem.screenY;
-    const alpha = inFocus ? 1 : 0.16;
+    const alpha = inFocus ? 1 : 0.10;
 
     const glow = ctx.createRadialGradient(x, y, radius * 0.2, x, y, halo);
     glow.addColorStop(0, isSelected ? 'rgba(94,162,255,0.52)' : 'rgba(94,162,255,0.24)');
@@ -38715,7 +38928,21 @@ function setHovered(node) {
 
 function setSelected(node) {
     state.selectedId = node ? node.id : null;
-  triggerPulse(node || null);
+    triggerPulse(node || null);
+    // Camera tween to selected node and allow inside-out zoom by lowering minDistance
+    if (node) {
+        if (state.savedCameraMinDistance == null) {
+            state.savedCameraMinDistance = camera.minDistance;
+        }
+        // allow zooming inside node radius
+        camera.minDistance = Math.min(6, Math.max(2, (node.baseRadius || node.radius || 6) * 0.2));
+        focusCameraOnNode(node, false);
+    } else {
+        if (state.savedCameraMinDistance != null) {
+            camera.minDistance = state.savedCameraMinDistance;
+            state.savedCameraMinDistance = null;
+        }
+    }
     setDetailByNode(node || getHoveredOrSelectedNode());
     state.needsRender = true;
     updateCharts();
